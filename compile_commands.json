@@ -2,15 +2,17 @@
   {
     "file": "src/main.c",
     "arguments": [
-      "/nix/store/2lpivvfc9izw43sgwivn6kxjail5c560-clang-wrapper-21.1.8/bin/clang",
-      "-Wall",
+      "/nix/store/67hwa2l1gzqkkwrdghiyk96i0idwrw9n-clang-wrapper-23.1.6/bin/clang",
       "-I",
       "./external/raylib-5.5/src/",
+      "-Wall",
+      "-std=c23",
+      "-c",
       "-o",
-      "game",
+      "src/main.o",
       "src/main.c"
     ],
     "directory": "/home/v/dev/gaym",
-    "output": "game"
+    "output": "src/main.o"
   }
 ]

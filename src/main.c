@@ -1,15 +1,14 @@
 #include "raylib.h"
 #include "camera.h"
 
-#define WIDTH 1280
-#define HEIGHT 720
+#define WIDTH 3840
+#define HEIGHT 2160
 
 int main(int argc, char* argv[]) {
 	InitWindow(WIDTH, HEIGHT, "gaym");
 	SetTargetFPS(60);
 
 	Camera cam = InitCamera();
-	DisableCursor();
 
 	// may be a good idea to put in a separate file later
 	Model gun = LoadModel("assets/3d.glb");
@@ -17,17 +16,54 @@ int main(int argc, char* argv[]) {
 		TraceLog(LOG_WARNING, "gun failed to load");
 	}
 
+	const Vector3 gunPos =  { 0 };
+	const Vector3 gunSize =  { 2, 2, 2 };
+
+	Ray ray = { 0 };
+	RayCollision collision = { 0 };
+
 	BoundingBox bb = GetModelBoundingBox(gun);
-	TraceLog(LOG_INFO, "gun: meshes=%i mats=%i size=%.2f x %.2f x %.2f",
-			gun.meshCount, gun.materialCount,
-			bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);
 
 	while (!WindowShouldClose()) {
+		/* update */
+		if (IsCursorHidden()) {
+			// i think this gives wasd movement implicitly
+			// TODO: disable that hoe
+			UpdateCamera(&cam, CAMERA_FIRST_PERSON);
+		}
+
+		if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+			if (IsCursorHidden()) {
+				EnableCursor();
+			} else {
+				DisableCursor();
+			}
+		}
+
+		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+			if (!collision.hit) {
+				ray = GetScreenToWorldRay(GetMousePosition(), cam);
+				collision = GetRayCollisionBox(ray,
+						bb);
+			} else {
+				collision.hit = false;
+			}
+		}
+
+		/* draw */
 		BeginDrawing();
 		ClearBackground(RAYWHITE);
 		BeginMode3D(cam);
-		DrawGrid(10, 1.0f);
-		DrawModel(gun, (Vector3){0.0f, 1.0f, 0.0f}, 1.0f, RED);
+
+		DrawModelEx(gun, gunPos, (Vector3){ 0, 1, 0 }, 90.0f, gunSize, BLACK);
+		DrawBoundingBox(bb, RED);
+
+		if (collision.hit) {
+			DrawText("you hit the thing", 0, 430, 180, GRAY);
+		}
+
+		DrawFPS(10, 10);
+
 		EndMode3D();
 		EndDrawing();
 	}
