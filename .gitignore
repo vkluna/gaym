@@ -1,3 +1,4 @@
 box
 external
 game
+src/*.o
