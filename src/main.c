@@ -12,7 +12,7 @@ int main(int argc, char* argv[]) {
 	DisableCursor();
 
 	// may be a good idea to put in a separate file later
-	Model gun = LoadModel("box/3d/3d.glb");
+	Model gun = LoadModel("assets/3d.glb");
 	if (!IsModelValid(gun)) {
 		TraceLog(LOG_WARNING, "gun failed to load");
 	}
