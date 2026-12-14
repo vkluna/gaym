@@ -16,8 +16,8 @@ int main(int argc, char* argv[]) {
 		TraceLog(LOG_WARNING, "gun failed to load");
 	}
 
-	const Vector3 gunPos =  { 0 };
-	const Vector3 gunSize =  { 2, 2, 2 };
+	const Vector3 gunPos =  { 0.25f, 2.0f, 3.5f };
+	const Vector3 gunSize =  { 1, 1, 1 };
 
 	Ray ray = { 0 };
 	RayCollision collision = { 0 };
@@ -55,16 +55,16 @@ int main(int argc, char* argv[]) {
 		ClearBackground(RAYWHITE);
 		BeginMode3D(cam);
 
-		DrawModelEx(gun, gunPos, (Vector3){ 0, 1, 0 }, 90.0f, gunSize, BLACK);
+		DrawModelEx(gun, gunPos, (Vector3){ 0, 1, 0 }, 90.0f, gunSize, WHITE);
 		DrawBoundingBox(bb, RED);
+
+		EndMode3D();
 
 		if (collision.hit) {
 			DrawText("you hit the thing", 0, 430, 180, GRAY);
 		}
 
 		DrawFPS(10, 10);
-
-		EndMode3D();
 		EndDrawing();
 	}
 	UnloadModel(gun);
