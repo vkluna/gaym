@@ -1,0 +1,16 @@
+[
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/nix/store/2lpivvfc9izw43sgwivn6kxjail5c560-clang-wrapper-21.1.8/bin/clang",
+      "-Wall",
+      "-I",
+      "./external/raylib-5.5/src/",
+      "-o",
+      "game",
+      "src/main.c"
+    ],
+    "directory": "/home/v/dev/gaym",
+    "output": "game"
+  }
+]

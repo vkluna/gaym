@@ -1,0 +1,11 @@
+Skeary if you see this I have a folder named external/ in the root project
+that i gitignored but if ur gonna edit this on macos u should do it too
+
+run this
+
+mkdir external
+wget https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz -P external/
+tar xvf external/5.5.tar.gz -C external/
+cd external/raylib-5.5/src/
+make PLATFORM=PLATFORM_DESKTOP
+
